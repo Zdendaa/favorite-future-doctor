@@ -1,0 +1,324 @@
+/* ── Overlay a karta (navazuje na styl AnniversaryPopup) ── */
+.bd-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 6, 16, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 16px;
+  animation: bdFadeIn 0.25s ease-out;
+}
+
+.bd-card {
+  position: relative;
+  background: linear-gradient(145deg, #1a0e22 0%, #120b1a 60%, #1e0f1a 100%);
+  border: 1px solid rgba(232, 98, 138, 0.25);
+  border-radius: 20px;
+  padding: 40px 28px 30px;
+  width: 100%;
+  max-width: 360px;
+  max-height: calc(100vh - 32px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  text-align: center;
+  box-shadow:
+    0 0 0 1px rgba(232, 98, 138, 0.08),
+    0 24px 64px rgba(0, 0, 0, 0.6),
+    0 0 80px rgba(232, 98, 138, 0.1);
+  animation: bdPopIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.bd-card--shake {
+  animation: bdShake 0.45s ease-in-out;
+}
+
+.bd-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 2;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 6px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.bd-close:hover {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ── Texty ── */
+.bd-eyebrow {
+  position: relative;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e8628a;
+  margin: 0 0 10px;
+}
+
+.bd-big-number {
+  display: inline-block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 44px;
+  letter-spacing: 0;
+  line-height: 1;
+  background: linear-gradient(135deg, #f7c0d0, #e8628a 50%, #ffd59b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.bd-title {
+  position: relative;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+  margin: 0 0 14px;
+}
+.bd-title em {
+  font-style: italic;
+  color: #f0a0bc;
+}
+
+.bd-text {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 12px;
+}
+.bd-text--lead {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 18px;
+}
+
+.bd-signature {
+  position: relative;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  color: #f0a0bc;
+  margin: 6px 0 22px;
+}
+
+/* ── Tlačítko ── */
+.bd-cta {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #e8628a 0%, #c0185a 100%);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(232, 98, 138, 0.35);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.bd-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(232, 98, 138, 0.5);
+}
+.bd-cta:active {
+  transform: translateY(0);
+}
+
+/* ── Ikonka dárku v rohu ── */
+.bd-gift {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9000;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 98, 138, 0.35);
+  background: rgba(26, 14, 34, 0.85);
+  backdrop-filter: blur(4px);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  animation:
+    bdFadeIn 0.6s ease-out,
+    bdGiftWiggle 4s ease-in-out 1s infinite;
+  transition: transform 0.15s;
+}
+.bd-gift:hover {
+  transform: scale(1.1);
+}
+
+.bd-gift-icon {
+  position: relative;
+  font-size: 52px;
+  line-height: 1;
+  margin: 0 auto 14px;
+  filter: drop-shadow(0 0 14px rgba(232, 98, 138, 0.45));
+  animation: bdFloat 3s ease-in-out infinite;
+}
+.bd-gift-icon--open {
+  animation: bdPopIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+/* ── Formulář s heslem ── */
+.bd-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.bd-input {
+  width: 100%;
+  font: inherit;
+  font-size: 16px; /* 16px = iOS při focusu nezoomuje */
+  text-align: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(232, 98, 138, 0.3);
+  border-radius: 12px;
+  padding: 11px 14px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.bd-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+.bd-input:focus {
+  border-color: #e8628a;
+  box-shadow: 0 0 0 3px rgba(232, 98, 138, 0.2);
+}
+
+.bd-error {
+  position: relative;
+  font-size: 13px;
+  color: #f0a0bc;
+  margin: 14px 0 0;
+}
+
+.bd-hint {
+  position: relative;
+  font-size: 12.5px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 8px 0 0;
+}
+
+/* ── Padající emoji ── */
+.bd-floating {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bd-floating-item {
+  position: absolute;
+  top: -24px;
+  font-size: 15px;
+  opacity: 0.7;
+  animation: bdFall linear infinite;
+}
+
+/* ── Animace ── */
+@keyframes bdFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bdPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bdShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes bdFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes bdGiftWiggle {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0);
+  }
+  89% {
+    transform: rotate(-12deg);
+  }
+  92% {
+    transform: rotate(10deg);
+  }
+  95% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes bdFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(560px) rotate(200deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-gift,
+  .bd-gift-icon,
+  .bd-floating-item,
+  .bd-card,
+  .bd-overlay {
+    animation: none;
+  }
+}
