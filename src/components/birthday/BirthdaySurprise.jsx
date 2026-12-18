@@ -39,8 +39,8 @@ function saveUnlocked() {
   }
 }
 
-export default function BirthdaySurprise({ showWish }) {
-  const [wishOpen, setWishOpen] = useState(showWish);
+export default function BirthdaySurprise() {
+  const [wishOpen, setWishOpen] = useState(true);
   const [giftOpen, setGiftOpen] = useState(false);
   const [unlocked, setUnlocked] = useState(readUnlocked);
   const [password, setPassword] = useState("");
@@ -97,33 +97,7 @@ export default function BirthdaySurprise({ showWish }) {
 
       {wishOpen &&
         createPortal(
-          <Overlay onClose={() => setWishOpen(false)} label="Narozeninové přání">
-            <FloatingLayer
-              symbols={["🎂", "💗", "✨", "🎈", "💕", "🎉"]}
-              count={8}
-            />
-            <p className="bd-eyebrow">
-              <span className="bd-big-number">20</span> 💗
-            </p>
-            <h2 className="bd-title">
-              Všechno nejlepší,
-              <br />
-              <em>Broučku!</em> 🎂
-            </h2>
-            <p className="bd-text">
-              20. června jsme začali, 20. listopadu ses narodila a dneska je ti
-              20. Dvacítka je prostě naše číslo. 😄❤️
-            </p>
-            <p className="bd-text">
-              Přeju ti, ať jsi šťastná, zdravá a ať se ti splní všechno, co si
-              přeješ. Ať máš spoustu důvodů se smát a nikdy neztratíš tu svoji
-              bláznivou jiskru. ❤️
-            </p>
-            <p className="bd-signature">Miluju tě! 😘</p>
-            <button className="bd-cta" onClick={() => setWishOpen(false)}>
-              Děkuju 💖
-            </button>
-          </Overlay>,
+          <WishCard onClose={() => setWishOpen(false)} />,
           document.body,
         )}
 
@@ -195,6 +169,109 @@ export default function BirthdaySurprise({ showWish }) {
   );
 }
 
+// Nejdřív zapečetěná obálka, po kliknutí se ukáže samotné přání
+function WishCard({ onClose }) {
+  const [opened, setOpened] = useState(false);
+
+  return (
+    <Overlay
+      onClose={onClose}
+      label="Přání k narozeninám a k Vánocům"
+      cardKey={opened ? "card" : "envelope"}
+      className="bd-card--winter"
+    >
+      <FloatingLayer symbols={["❄", "❅", "❆", "•"]} count={22} snow />
+      <Lights />
+      {opened ? (
+        <>
+          <p className="bd-stamp">Doručeno se zpožděním</p>
+
+          <section className="bd-section">
+            <h2 className="bd-title">
+              Všechno nejlepší,
+              <br />
+              <em>Broučku!</em> 🎂
+            </h2>
+            <p className="bd-text">
+              Trochu pozdě, ale o to víc od srdce. 20.&nbsp;listopadu ti bylo 20 a
+              já ti přeju, ať jsi šťastná, zdravá a ať se ti splní všechno, co
+              si přeješ. Ať máš spoustu důvodů se smát a nikdy neztratíš tu
+              svoji bláznivou jiskru. ❤️
+            </p>
+          </section>
+
+          <Divider />
+
+          <section className="bd-section">
+            <h3 className="bd-subtitle">Krásné Vánoce 🎄</h3>
+            <p className="bd-text">
+              Ať jsou plné klidu, pohody, pohádek a cukroví. Ať pod stromečkem najdeš něco, co ti udělá fakt radost.
+              🎁
+            </p>
+            <p className="bd-text">
+              A vím, že tě o prázdninách čeká i anatomie a další předměty. Držím palce,
+              ty to dáš! Jen se u těch kostí a svalů nezapomeň taky trochu
+              flákat. 🦴📚
+            </p>
+          </section>
+
+          <Divider />
+
+          <section className="bd-section">
+            <h3 className="bd-subtitle">A šťastný nový rok ✨</h3>
+            <p className="bd-text">
+              Snad nás dva v roce 2027 čeká něco krásnějšího a
+              pozitivnějšího, než byl konec toho letošního. Ať školu zvládáš
+              levou zadní a hlavně ať jsi šťastná. 🥂
+            </p>
+          </section>
+
+          <p className="bd-signature">Miluju tě! 😘</p>
+          <button className="bd-cta" onClick={onClose}>
+            Děkuju 💖
+          </button>
+        </>
+      ) : (
+        <>
+          <p className="bd-eyebrow">Máš tu poštu</p>
+          <button
+            className="bd-envelope"
+            onClick={() => setOpened(true)}
+            aria-label="Otevřít přání"
+          >
+            <span className="bd-envelope-flap" />
+            <span className="bd-seal">💗</span>
+            <span className="bd-envelope-to">pro Broučka</span>
+          </button>
+          <p className="bd-text bd-text--lead">
+            Trochu se zdržela cestou…
+            <br />
+            Klikni na ni a otevři ji.
+          </p>
+        </>
+      )}
+    </Overlay>
+  );
+}
+
+function Lights() {
+  return (
+    <div className="bd-lights" aria-hidden="true">
+      {Array.from({ length: 11 }, (_, i) => (
+        <span key={i} className="bd-bulb" />
+      ))}
+    </div>
+  );
+}
+
+function Divider() {
+  return (
+    <div className="bd-divider" aria-hidden="true">
+      ❄
+    </div>
+  );
+}
+
 // ─────────────────────────────────────────────────────────────
 // TAJNÝ OBSAH: sem doplň, co se má ukázat po zadání hesla.
 // ─────────────────────────────────────────────────────────────
@@ -210,7 +287,7 @@ function SecretContent() {
   );
 }
 
-function Overlay({ children, onClose, label, cardKey, shake }) {
+function Overlay({ children, onClose, label, cardKey, shake, className }) {
   return (
     <div
       className="bd-overlay"
@@ -219,7 +296,12 @@ function Overlay({ children, onClose, label, cardKey, shake }) {
       aria-label={label}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div key={cardKey} className={shake ? "bd-card bd-card--shake" : "bd-card"}>
+      <div
+        key={cardKey}
+        className={["bd-card", shake && "bd-card--shake", className]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <button className="bd-close" onClick={onClose} aria-label="Zavřít">
           ✕
         </button>
@@ -229,19 +311,23 @@ function Overlay({ children, onClose, label, cardKey, shake }) {
   );
 }
 
-function FloatingLayer({ symbols, count }) {
+function FloatingLayer({ symbols, count, snow }) {
   const [items] = useState(() =>
     Array.from({ length: count }, (_, i) => ({
       id: i,
       left: `${5 + Math.random() * 90}%`,
-      delay: Math.random() * 3,
-      duration: 3 + Math.random() * 2.5,
+      // sníh má záporné zpoždění, aby padal hned po otevření
+      delay: snow ? -Math.random() * 9 : Math.random() * 3,
+      duration: snow ? 6 + Math.random() * 5 : 3 + Math.random() * 2.5,
       emoji: symbols[i % symbols.length],
     })),
   );
 
   return (
-    <div className="bd-floating" aria-hidden="true">
+    <div
+      className={snow ? "bd-floating bd-floating--snow" : "bd-floating"}
+      aria-hidden="true"
+    >
       {items.map((item) => (
         <span
           key={item.id}

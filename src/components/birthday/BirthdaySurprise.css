@@ -239,7 +239,162 @@
   animation: bdFall linear infinite;
 }
 
+/* ── Zimní přání ── */
+.bd-card--winter {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 213, 155, 0.16), transparent 45%),
+    linear-gradient(165deg, #16233f 0%, #121427 55%, #2a0f22 100%);
+  border-color: rgba(255, 213, 155, 0.3);
+  max-width: 400px;
+  max-height: calc(100dvh - 32px);
+  padding-top: 52px;
+}
+
+.bd-floating--snow .bd-floating-item {
+  color: #dcebff;
+  font-size: 12px;
+}
+.bd-floating--snow .bd-floating-item:nth-child(3n) {
+  font-size: 8px;
+}
+
+.bd-lights {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 40px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+.bd-bulb {
+  --glow: #ffd59b;
+  width: 8px;
+  height: 11px;
+  margin-top: 3px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--glow);
+  box-shadow: 0 0 10px 2px var(--glow);
+  animation: bdTwinkle 1.8s ease-in-out infinite;
+}
+.bd-bulb:nth-child(3n + 2) {
+  --glow: #ff7597;
+  margin-top: 9px;
+  animation-delay: 0.6s;
+}
+.bd-bulb:nth-child(3n) {
+  --glow: #8fd3ff;
+  animation-delay: 1.2s;
+}
+
+.bd-stamp {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 6px 12px;
+  border: 2px dashed #ff8fab;
+  border-radius: 6px;
+  color: #ff8fab;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+
+.bd-section {
+  position: relative;
+}
+
+.bd-subtitle {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  color: #ffd59b;
+  margin: 0 0 8px;
+}
+
+.bd-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  color: rgba(255, 213, 155, 0.7);
+  font-size: 12px;
+}
+.bd-divider::before,
+.bd-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 213, 155, 0.4),
+    transparent
+  );
+}
+
+/* ── Obálka ── */
+.bd-envelope {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 3 / 2;
+  margin: 6px auto 22px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  font: inherit;
+  background: linear-gradient(160deg, #fbeedd, #efd8bd);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  animation: bdFloat 3s ease-in-out infinite;
+}
+.bd-envelope:hover {
+  filter: brightness(1.05);
+}
+.bd-envelope-flap {
+  position: absolute;
+  inset: 0 0 45% 0;
+  background: linear-gradient(180deg, #e9cfae, #f6e3cb);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.bd-seal {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 22px;
+  background: radial-gradient(circle at 35% 30%, #e8628a, #8e0f3f);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.bd-envelope-to {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #6d2a44;
+}
+
 /* ── Animace ── */
+@keyframes bdTwinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+
 @keyframes bdFadeIn {
   from {
     opacity: 0;
@@ -318,7 +473,12 @@
   .bd-gift-icon,
   .bd-floating-item,
   .bd-card,
-  .bd-overlay {
+  .bd-overlay,
+  .bd-bulb,
+  .bd-envelope {
     animation: none;
+  }
+  .bd-floating {
+    display: none;
   }
 }
