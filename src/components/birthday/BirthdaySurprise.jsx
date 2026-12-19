@@ -7,6 +7,11 @@ import "./BirthdaySurprise.css";
 const SECRET_PASSWORD = "ochocenyjezek";
 const UNLOCK_STORAGE_KEY = "bd-gift-unlocked";
 const HINT_AFTER_ATTEMPTS = 3;
+// Dárek je schovaný, ukáže se po klávese D nebo po třech rychlých ťuknutích
+// do pravého dolního rohu (na mobilu)
+const REVEAL_KEY = "d";
+const REVEAL_TAPS = 3;
+const TAP_GAP_MS = 600;
 
 const WRONG_MESSAGES = [
   "Ne-e. Zkus to znova 😏",
@@ -47,7 +52,9 @@ export default function BirthdaySurprise() {
   const [attempts, setAttempts] = useState(0);
   const [shakeKey, setShakeKey] = useState(0);
   const [justUnlocked, setJustUnlocked] = useState(false);
+  const [giftVisible, setGiftVisible] = useState(false);
   const inputRef = useRef(null);
+  const tapsRef = useRef({ count: 0, last: 0 });
 
   const anyOpen = wishOpen || giftOpen;
 
@@ -62,6 +69,16 @@ export default function BirthdaySurprise() {
     globalThis.addEventListener("keydown", handleKeyDown);
     return () => globalThis.removeEventListener("keydown", handleKeyDown);
   }, [anyOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target.closest?.("input, textarea")) return;
+      if (e.key.toLowerCase() === REVEAL_KEY) setGiftVisible(true);
+    };
+    globalThis.addEventListener("keydown", handleKeyDown);
+    return () => globalThis.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   useEffect(() => {
     if (giftOpen && !unlocked) inputRef.current?.focus();
@@ -83,17 +100,32 @@ export default function BirthdaySurprise() {
     setPassword("");
   };
 
+  const handleSecretTap = () => {
+    const taps = tapsRef.current;
+    const now = Date.now();
+    taps.count = now - taps.last < TAP_GAP_MS ? taps.count + 1 : 1;
+    taps.last = now;
+    if (taps.count >= REVEAL_TAPS) setGiftVisible(true);
+  };
+
   return (
     <>
-      {!wishOpen && (
-        <button
-          className="bd-gift"
-          onClick={() => setGiftOpen(true)}
-          aria-label="Dárek"
-        >
-          🎁
-        </button>
-      )}
+      {!wishOpen &&
+        (giftVisible ? (
+          <button
+            className="bd-gift"
+            onClick={() => setGiftOpen(true)}
+            aria-label="Dárek"
+          >
+            🎁
+          </button>
+        ) : (
+          <div
+            className="bd-secret-spot"
+            onClick={handleSecretTap}
+            aria-hidden="true"
+          />
+        ))}
 
       {wishOpen &&
         createPortal(

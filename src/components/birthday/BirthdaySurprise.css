@@ -161,6 +161,19 @@
     bdGiftWiggle 4s ease-in-out 1s infinite;
   transition: transform 0.15s;
 }
+/* Neviditelné místo v rohu, kterým se dárek odkryje na mobilu */
+.bd-secret-spot {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 9000;
+  width: 80px;
+  height: 80px;
+  touch-action: manipulation; /* rychlá ťuknutí nezoomují */
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
 .bd-gift:hover {
   transform: scale(1.1);
 }
